@@ -2,100 +2,93 @@ import streamlit as st
 import pandas as pd
 
 # -------------------- PAGE CONFIG --------------------
-st.set_page_config(page_title="Smart Quiz App", page_icon="🧠", layout="centered")
+st.set_page_config(page_title="Smart Quiz App", page_icon="🎯", layout="centered")
 
-# -------------------- CUSTOM CSS --------------------
+# -------------------- LIGHT THEME CSS --------------------
 st.markdown("""
 <style>
 
 /* Background */
 .stApp {
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
 }
 
 /* Title */
 h1 {
     text-align: center;
-    color: white;
+    color: #1565c0;
+    font-weight: bold;
 }
 
-/* Card style */
+/* Card */
 .card {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: #ffffff;
     padding: 20px;
     border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
     margin-bottom: 20px;
 }
 
 /* Buttons */
 .stButton>button {
-    background: linear-gradient(45deg, #6C63FF, #00C9FF);
+    background-color: #4CAF50;
     color: white;
-    border-radius: 25px;
+    border-radius: 12px;
     height: 3em;
     width: 100%;
     font-size: 16px;
     border: none;
-    transition: 0.3s;
 }
 
 .stButton>button:hover {
-    transform: scale(1.05);
+    background-color: #45a049;
 }
 
-/* Answer box */
+/* Answer */
 .answer {
-    background-color: #00C9A7;
+    background-color: #fff3cd;
     padding: 12px;
     border-radius: 10px;
-    color: black;
+    color: #333;
     font-weight: bold;
     margin-top: 10px;
-}
-
-/* Upload box */
-.css-1cpxqw2 {
-    border-radius: 10px;
+    border-left: 5px solid #ffc107;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 # -------------------- HEADER --------------------
-st.markdown("<h1>🚀 Smart Quiz App</h1>", unsafe_allow_html=True)
-st.caption("Imagine • Learn • Play")
+st.markdown("<h1>🎯 Surya's Smart Quiz App</h1>", unsafe_allow_html=True)
+st.caption("Learn • Play • Grow")
 
 # -------------------- FILE UPLOAD --------------------
 uploaded_file = st.file_uploader("📂 Upload Excel File", type=["xlsx"])
 
-# -------------------- QUIZ LOGIC --------------------
+# -------------------- QUIZ --------------------
 if uploaded_file:
     try:
         df = pd.read_excel(uploaded_file)
-    except Exception:
-        st.error("⚠️ Please upload a valid Excel (.xlsx) file")
+    except:
+        st.error("⚠️ Please upload a valid Excel file")
         st.stop()
 
-    # Check columns
     if "Question" not in df.columns or "Answer" not in df.columns:
         st.error("Excel must contain 'Question' and 'Answer' columns")
         st.stop()
 
-    # Initialize session state
     if "index" not in st.session_state:
         st.session_state.index = 0
 
-    # Quiz end
     if st.session_state.index >= len(df):
         st.success("🎉 Quiz Completed!")
-        if st.button("Restart Quiz"):
+        if st.button("Restart"):
             st.session_state.index = 0
             st.rerun()
     else:
         row = df.iloc[st.session_state.index]
 
-        # Display question card
+        # Question Card
         st.markdown(f"""
         <div class="card">
             <h3>Question {st.session_state.index + 1}</h3>
@@ -103,7 +96,6 @@ if uploaded_file:
         </div>
         """, unsafe_allow_html=True)
 
-        # Buttons
         col1, col2 = st.columns(2)
 
         with col1:
@@ -112,7 +104,6 @@ if uploaded_file:
         with col2:
             next_q = st.button("➡️ Next")
 
-        # Show answer
         if show:
             st.markdown(f"""
             <div class="answer">
@@ -120,10 +111,9 @@ if uploaded_file:
             </div>
             """, unsafe_allow_html=True)
 
-        # Next question
         if next_q:
             st.session_state.index += 1
             st.rerun()
 
 else:
-    st.info("⬆️ Upload an Excel file to start the quiz")
+    st.info("⬆️ Upload your Excel file to begin")
